@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PurchaseForm</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+        * {
+            font-family: "Poppins", sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #1b1b20;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        p {
+            color: #fff;
+        }
+
+        fieldset {
+            margin: 2em 0;
+            padding: 1em 2em;
+            border: solid 1px #ccc;
+            border-radius:6px;
+            min-width: 200px;
+        }
+
+        legend {
+            font-size: 1.25em;
+            padding: 0 .25;
+            color: #999;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: #fff;
+        }
+        input[type="radio"] {
+            display: inline-block;
+            padding-top: 0;
+            margin-top: 0;
+            margin-left: 1.5em;
+            margin-right: 0;
+            margin-bottom: 1.5em;
+        }
+
+        option {
+            color: #fff;
+        }
+
+        .check label {
+            color: #fff;
+        }
+
+        .form-group button {
+            padding: 10px 15px;
+            background-color: #242479;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .form-group button:hover {
+            background-color: white;
+            color: #242479;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <form action="shopformprocessor.html" method="get">
+            <fieldset>
+                <legend>
+                    PurchaseForm
+                </legend>
+                <div class="form-group">
+                    <label for="fullname">Enter your full name:</label>
+                    <input type="text" id="fullname" name="Name" placeholder="Your full name"required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Enter your Email address:</label>
+                    <input type="email" id="email" name="Email" placeholder="Enter your Email" required>
+                </div>
+    
+                <div class="form-group">
+                    <label for="phonenum">Enter your Contact Number:</label>
+                    <input type="tel" id="phone" name="ContactNumber"placeholder="Example: 6590345678" pattern="\d{10}" required>
+                </div>
+                <hr>
+                <p>Ship to:</p>
+                <div class="form-group">
+                    <label for="billingAddress">Billing Address:</label>
+                    <input type="text" id="billingAddress" name="billingAddress" required>
+                </div>
+                <div class="form-group">
+                    <label for="city">City:</label>
+                    <input type="text" id="city" name="city" required>
+                </div>
+                <div class="form-group">
+                    <label for="state">State:</label>
+                    <input type="text" id="state" name="state" required>
+                </div>
+                <div class="form-group">
+                    <label for="zip">Zip Code:</label>
+                    <input type="text" id="zip" name="zip" required pattern="\d{6}" maxlength="6">
+                </div>
+                <hr>
+                <p>Payment method:</p>
+                <div class="form-group">
+                    <label for="Card Number">Card Number:</label>
+                    <input type="text" name="CardNumber" id="Card" placeholder="Example: 123456789101" pattern="\d{12}" maxlength="12" required>
+                </div>
+                <div class="form-group">
+                    <label for="expMonth">Expiration Month:</label>
+                    <select name="expMonth" id="expMonth" required>
+                        <option value="" disabled selected>Select Month</option>
+                        <option value="01">01</option>
+                        <option value="02">02</option>
+                        <option value="03">03</option>
+                        <option value="04">04</option>
+                        <option value="05">05</option>
+                        <option value="06">06</option>
+                        <option value="07">07</option>
+                        <option value="08">08</option>
+                        <option value="09">09</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="expYear">Expiration Year</label>
+                    <select name="expYear" id="expYear">
+                        <option value="" disabled selected>Select Year</option>
+                        <option value="2024">2024</option>
+                        <option value="2025">2025</option>
+                        <option value="2026">2026</option>
+                        <option value="2027">2027</option>
+                        <option value="2028">2028</option>
+                        <option value="2029">2029</option>
+                        <option value="2030">2030</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="Security">Security Code:</label>
+                    <input type="text" name="Security" id="Security" pattern="\d{3}" maxlength="3" placeholder="3 Digit Code" required>
+                </div>
+                <div class="form-group">
+                    <label for="Name">Name on Card:</label>
+                    <input type="text" name="NameonCard" id="Card Name" placeholder="Name on card" required>
+                </div>
+            </fieldset>
+            <div class="form-group">
+                <button type="submit">Submit Payment</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContactInformation</title>
+    <link rel="stylesheet" href="nav.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+
+        * {
+            background-color: #1B1B20;
+        }
+        h1 {
+            color: #fff;
+            padding-top: 1em;
+        }
+        fieldset {
+            margin: 2em 0;
+            padding: 1em 2em;
+            border: solid 1px #ccc;
+            border-radius: 6px;
+            min-width: 200px;
+            color: #fff;
+        }
+
+        legend {
+            font-size: 1.25em;
+            padding: 0 .25em;
+            color: #999;
+        }
+        /* labels */
+        label {
+            display: block;
+            margin-top: 1em;
+        }
+
+        label:first-of-type {
+            margin-top: 0;
+        }
+
+        /* inputs and textarea */
+
+        input {
+            padding: .5em;
+            border: solid 1px #999;
+        }
+
+        input[type="email"], input[type="text"] {
+            width: 15em;
+        }
+
+        textarea {
+            min-height: 8em ;
+            min-width: 100%;
+            padding: .5em;
+            border: solid 1px #999;
+        }
+
+        input[type="submit"], input[type="reset"] {
+            padding: .5em 1em;
+            border-radius: 6px;
+            background-color: #1B1B20;
+            color: #fff;
+            font-size: .8em;
+        }
+        input[type="submit"]:hover, input[type="reset"]:hover{
+            background-color: #fff;
+            color: #1B1B20;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <h1>JXPOP SG</h1>
+        </div>
+        <ul class="menu">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="Us.html">About us</a></li>
+            <li><a class="active" href="#">Contact us</a></li>
+        </ul> 
+<!-- for responsive button -->
+        <div class="menu_btn"> 
+            <i class="fa fa-bars"></i> 
+        </div>
+    </nav>
+    <div id="back">
+    <h1> Contact </h1>
+    <form method="get" action="formprocessor01.html">
+        <fieldset class="personal">
+            <legend> Personal Particulars</legend>
+            <div class="name">
+                <label for="fullname">Enter your full name:</label>
+                <input type="text" id="fullname" name="Name" placeholder="Your full name"required>
+            </div>
+            <div class="age">
+                <label for="age">Enter your age:</label>
+                <input type="number" name="Age" id="age" required>
+
+            </div>
+            <div class="email">
+                <label for="email">Enter your Email address:</label>
+                <input type="email" id="email" name="Email" placeholder="Enter your Email" required>
+            </div>
+
+            <div class="number">
+                <label for="phonenum">Enter your Contact Number:</label>
+                <input type="tel" id="phone" name="ContactNumber"placeholder="Example: 65-9034-5678" required>
+            </div>
+        </fieldset>
+        <fieldset class="Consult">
+            <legend>Reason</legend>
+            <label for="Reason">Enter Reason of Contact:</label>
+            <textarea name="msg" id="msg" cols="50" rows="10"></textarea>
+        </fieldset>
+        <input type="submit" name="submit" id="submit" value="Submit">
+        <input type="reset" name="reset" id="reset" value="Reset">
+    </form>
+    <footer>
+        <p class="reg"><a href="https://cloud9pro.co.jp/"> &#174; Cloud Nine Inc. All rights reserved.</a> <br>
+            <a href="https://beenos.com/en/corporate-information/company-profile/beenosentertainment/">&#174; BEENOS Entertainment Inc. </a></p>
+    </footer>
+    </div>
+    <script>
+        $(".menu_btn").click(function(){
+            $(".navbar .menu").toggleClass("active");
+            $(".menu_btn i").toggleClass("active");
+        });
+     </script>
+</body>
+</html>

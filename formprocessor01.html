@@ -1,0 +1,134 @@
+<!DOCTYPE html >
+<html>
+<head>
+<title>Form Processor</title>
+<link rel="stylesheet" href="nav.css">
+<style>
+	/* 100px 10px 100px 0px */
+article {
+		font-family:Bradley Hand ITC;
+		line-height:2em;
+		font-size:1.5em;
+		padding:20px;
+		background-color: #1B1B20;
+		margin:1px auto;
+		width: 500px;
+		height: 500px;
+		color: #fff;
+}
+
+ h1,h2 { text-align:center }
+ 
+.blank {
+	font-weight:900;
+}
+
+.return a {
+	border: 1px solid #fff;
+	border-radius: 5px;
+	color: #fff;
+	text-decoration: none;
+	padding: 3px;
+}
+
+.return a:hover {
+	border: 1px solid #242479;
+	background-color: #fff;
+	color: black;
+}
+</style>
+</head>
+<body>
+<script type="text/javascript">
+<!-- HIDE FROM INCOMPATIBLE BROWSERS
+
+var formData = location.search;
+formData = formData.substring(1, formData.length);
+while (formData.indexOf("+") != -1) {
+	formData = formData.replace("+", " ");
+}
+formData = unescape(formData);
+var formArray = formData.split("&");
+var para=new Array();
+var age;
+
+function setColor(c){
+	var allBlanks=document.getElementsByClassName("blank");
+	  
+		for (i=0; i<allBlanks.length; i++)
+			allBlanks[i].style.color=c;
+}
+// STOP HIDING FROM INCOMPATIBLE BROWSERS -->
+</script>
+<nav class="navbar">
+	<div class="logo">
+		<h1>JXPOP SG</h1>
+	</div>
+	<ul class="menu">
+		<li><a class="active" href="#">Home</a></li>
+		<li><a href="shop.html">Shop</a></li>
+		<li><a href="Us.html">About us</a></li>
+		<li><a href="">Contact us</a></li>
+	</ul> 
+<!-- for responsive button -->
+	<div class="menu_btn"> 
+		<i class="fa fa-bars"></i> 
+	</div>
+</nav>
+<div id="back">
+<article>
+<h1>Form Submitted</h1><h2>You have entered</h2>
+<p>Name: <span id="fullname" class="blank"></span> <br>
+   Age: <span id="age" class="blank"></span> years old <br>
+   Email: <span id="email" class="blank"></span> <br>
+   Contact Number: <span id="phone" class="blank"></span> <br>
+</p>
+<p>
+	Reason for Contact: <span id="msg" class="blank"></span>
+</p>
+</article>
+<div class="return">
+	<a href="Contact.html">Return</a>
+	<a href="home.html">Back to Home</a>
+</div>
+<script>
+for (var i=0; i < formArray.length; ++i) {
+	
+	para=formArray[i].split("=");
+	
+	switch (para[0]) {
+		///case "bdate": d=para[1].split("-");
+					  //document.getElementById("bdate").innerHTML=d[2]+"/"+d[1]+"/"+d[0];
+					 // dd=new Date(para[1]);
+					 // document.getElementById("bdate").innerHTML=dd.toDateString();
+					 // break;
+	    case "Age": document.getElementById("age").innerHTML=para[1];
+					age=parseInt(para[1]);
+					break;
+		case "Name":
+					document.getElementById("fullname").innerHTML=para[1];
+					break;
+		case "location":
+					document.getElementById("location").innerHTML=para[1];
+					break;
+		case "ContactNumber":
+					document.getElementById("phone").innerHTML=para[1];
+					break;
+		case "Email":
+					document.getElementById("email").innerHTML=para[1];
+					break;
+		case "msg":
+					document.getElementById("msg").innerHTML=para[1];
+					break;
+	
+    }
+	
+}
+setGender();
+setColor(color);
+
+</script>
+</div>
+</body>
+</html>
+
